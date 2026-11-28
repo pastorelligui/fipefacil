@@ -1,275 +1,131 @@
-<!DOCTYPE html>
-<html lang="pt-br">
+<!doctype html>
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FIPE Fácil Analytics | Guilherme Pastorelli</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0"></script>
-    
-    <style>
-        :root {
-            --primary: #3b82f6;
-            --bg: #0f172a;
-            --card: #1e293b;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --success: #10b981;
-            --danger: #ef4444;
-            --border: rgba(255,255,255,0.1);
-            --whatsapp: #25d366;
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
-
-        body {
-            background-color: var(--bg);
-            color: var(--text-main);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 20px;
-            min-height: 100vh;
-        }
-
-        .container { max-width: 850px; width: 100%; flex: 1; }
-
-        header { text-align: center; margin-bottom: 30px; }
-        header h1 { font-size: 2rem; letter-spacing: -1px; font-weight: 700; }
-        header h1 span { color: var(--primary); font-weight: 400; font-size: 1.4rem; }
-        header p { color: var(--text-muted); margin-top: 5px; font-size: 0.9rem; }
-
-        .search-box {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 12px;
-            background: var(--card);
-            padding: 20px;
-            border-radius: 20px;
-            border: 1px solid var(--border);
-            margin-bottom: 20px;
-        }
-
-        @media (min-width: 600px) {
-            .search-box { grid-template-columns: repeat(2, 1fr); }
-        }
-
-        select {
-            background: #334155;
-            border: 1px solid #475569;
-            color: white;
-            padding: 12px;
-            border-radius: 10px;
-            outline: none;
-            font-size: 0.9rem;
-        }
-
-        #resultado {
-            background: var(--card);
-            border-radius: 24px;
-            padding: 25px;
-            display: none;
-            border: 1px solid var(--border);
-            animation: slideUp 0.5s ease-out;
-        }
-
-        .res-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-        .price-main { font-size: 2.5rem; font-weight: 800; color: var(--text-main); margin: 10px 0; }
-        
-        .badge {
-            padding: 6px 12px;
-            border-radius: 10px;
-            font-weight: 700;
-            font-size: 0.85rem;
-        }
-        .up { background: rgba(16, 185, 129, 0.15); color: var(--success); }
-        .down { background: rgba(239, 68, 68, 0.15); color: var(--danger); }
-
-        .chart-wrapper { height: 260px; margin-top: 20px; position: relative; }
-        
-        .table-container {
-            margin-top: 25px;
-            border-radius: 15px;
-            overflow: hidden;
-            border: 1px solid var(--border);
-        }
-
-        table { width: 100%; border-collapse: collapse; background: rgba(255,255,255,0.02); font-size: 0.85rem; }
-        th { background: rgba(255,255,255,0.05); color: var(--text-muted); text-align: left; padding: 12px; }
-        td { padding: 12px; border-top: 1px solid var(--border); }
-
-        .btn-whatsapp {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            background: var(--whatsapp);
-            color: white;
-            padding: 16px;
-            border-radius: 15px;
-            text-decoration: none;
-            font-weight: 700;
-            margin-top: 25px;
-        }
-
-        footer { margin-top: 40px; padding: 20px; color: var(--text-muted); font-size: 0.8rem; text-align: center; }
-        footer strong { color: var(--primary); }
-
-        @keyframes slideUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-    </style>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Consulte o preço de referência da Tabela FIPE para carros, motos e caminhões por marca, modelo e ano.">
+    <meta name="theme-color" content="#151f2b">
+    <title>FIPE Fácil | Consulta de veículos</title>
+    <link rel="icon" href="favicon.png" type="image/png" sizes="32x32">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
 </head>
 <body>
-
-<div class="container">
-    <header>
-        <h1>FIPE Fácil<span>Analytics</span></h1>
-        <p>A consulta rápida e fácil do seu veículo é aqui!</p>
+    <a class="skip" href="#consulta">Pular para a consulta</a>
+    <header class="site-header">
+        <div class="wrap header-inner">
+            <a class="brand" href="./" aria-label="FIPE Fácil, início">
+                <img src="favicon.png" alt="" width="34" height="34">
+                <span>FIPE<strong>Fácil</strong></span>
+            </a>
+            <nav aria-label="Principal">
+                <a href="#consulta">Consultar veículo</a>
+                <a href="#sobre">Sobre a consulta</a>
+            </nav>
+        </div>
     </header>
 
-    <div class="search-box">
-        <select id="tipo"><option value="">Tipo...</option><option value="cars">Carros</option><option value="motorcycles">Motos</option><option value="trucks">Caminhões</option></select>
-        <select id="marca" disabled><option value="">Marca</option></select>
-        <select id="modelo" disabled><option value="">Modelo</option></select>
-        <select id="ano" disabled><option value="">Ano</option></select>
-    </div>
-
-    <div id="loader" style="display:none; text-align:center; padding:20px; color:var(--primary);">CARREGANDO DADOS...</div>
-
-    <div id="resultado">
-        <div class="header-result">
-            <div class="res-top">
-                <span id="resRef" style="font-size:0.7rem; color:var(--text-muted); font-weight:600;">REF: --</span>
-                <div id="resBadge" class="badge">--</div>
+    <main>
+        <section class="hero" aria-labelledby="titulo">
+            <div class="wrap hero-inner">
+                <div class="hero-copy">
+                    <p class="hero-label">Tabela FIPE</p>
+                    <h1 id="titulo">Quanto vale<br>seu veículo?</h1>
+                    <p class="hero-description">Consulte o preço de referência de carros, motos e caminhões por marca, modelo e ano.</p>
+                </div>
+                <img class="hero-photo" src="images/consulta-veicular.webp" alt="" width="1260" height="840" fetchpriority="high">
             </div>
-            <h2 id="resVeiculo" style="font-size:1.4rem;">Marca Modelo</h2>
-            <div class="price-main" id="resPreco">R$ 0,00</div>
+        </section>
+
+        <div class="wrap workspace">
+            <section class="search-panel" id="consulta" aria-labelledby="titulo-consulta">
+                <h2 id="titulo-consulta" tabindex="-1">Consulte um veículo</h2>
+                <form id="vehicle-form">
+                    <div class="filter-grid">
+                        <label>Tipo de veículo
+                            <select id="tipo" name="type" required>
+                                <option value="">Selecione o tipo</option>
+                                <option value="cars">Carro</option>
+                                <option value="motorcycles">Moto</option>
+                                <option value="trucks">Caminhão</option>
+                            </select>
+                        </label>
+                        <label>Marca
+                            <select id="marca" name="brand" disabled required><option value="">Selecione a marca</option></select>
+                        </label>
+                        <label>Modelo ou versão
+                            <select id="modelo" name="model" disabled required><option value="">Selecione o modelo</option></select>
+                        </label>
+                        <label>Ano-modelo
+                            <select id="ano" name="year" disabled required><option value="">Selecione o ano</option></select>
+                        </label>
+                        <button class="button button-primary" id="submit" type="submit" disabled>Consultar valor <span aria-hidden="true">→</span></button>
+                    </div>
+                    <div class="feedback" id="feedback">
+                        <p id="status" role="status" aria-atomic="true"></p>
+                        <button class="retry" id="retry" type="button" hidden>Tentar novamente</button>
+                    </div>
+                </form>
+                <noscript><p>Ative o JavaScript para consultar os veículos.</p></noscript>
+            </section>
+
+            <section class="result" id="resultado" aria-labelledby="resVeiculo" hidden>
+                <div class="result-summary">
+                    <h2 id="resVeiculo" tabindex="-1"></h2>
+                    <dl class="vehicle-facts">
+                        <div><dt>Ano-modelo</dt><dd id="resAno"></dd></div>
+                        <div><dt>Combustível</dt><dd id="resCombustivel"></dd></div>
+                        <div><dt>Código FIPE</dt><dd id="resCodigo"></dd></div>
+                    </dl>
+                </div>
+                <div class="result-price">
+                    <p>Valor de referência</p>
+                    <strong id="resPreco"></strong>
+                    <p id="resRef"></p>
+                    <a class="button share" id="btnWhatsapp" target="_blank" rel="noopener noreferrer">Compartilhar no WhatsApp <span aria-hidden="true">↗</span></a>
+                </div>
+                <div class="history" aria-labelledby="history-title">
+                    <div class="history-heading">
+                        <div>
+                            <h3 id="history-title">Evolução do preço</h3>
+                            <p>Até seis meses de referência da Tabela FIPE.</p>
+                        </div>
+                        <p id="history-trend" class="history-trend" hidden></p>
+                    </div>
+                    <p id="history-status" role="status" aria-atomic="true"></p>
+                    <button class="retry" id="history-retry" type="button" hidden>Recarregar histórico</button>
+                    <div id="history-data" hidden>
+                        <figure class="chart">
+                            <div id="history-chart" aria-hidden="true"></div>
+                            <figcaption>Valores em reais por mês de referência</figcaption>
+                        </figure>
+                        <div class="table-scroll">
+                            <table>
+                                <caption class="sr-only">Valores da FIPE e variação mensal</caption>
+                                <thead><tr><th scope="col">Mês de referência</th><th scope="col">Valor</th><th scope="col">Variação mensal</th></tr></thead>
+                                <tbody id="history-rows"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="about" id="sobre" aria-labelledby="titulo-sobre">
+                <h2 id="titulo-sobre">Como interpretar o valor</h2>
+                <p>A Tabela FIPE traz um preço médio por mês de referência. Na negociação, o valor pode variar conforme a região, a quilometragem e o estado do veículo.</p>
+                <a href="https://veiculos.fipe.org.br/">Acessar a Tabela FIPE oficial <span aria-hidden="true">↗</span></a>
+            </section>
         </div>
+    </main>
 
-        <div class="chart-wrapper">
-            <canvas id="historicoChart"></canvas>
+    <footer>
+        <div class="wrap footer-inner">
+            <strong>FIPE Fácil</strong>
+            <span>Desenvolvido por Guilherme Pastorelli</span>
         </div>
-
-        <div class="table-container">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Período</th>
-                        <th>Valor</th>
-                        <th>Variação</th>
-                    </tr>
-                </thead>
-                <tbody id="tableBody"></tbody>
-            </table>
-        </div>
-
-        <a id="btnWhatsapp" target="_blank" class="btn-whatsapp">💬 Enviar para WhatsApp</a>
-    </div>
-</div>
-
-<footer>Desenvolvido por <strong>Guilherme Pastorelli</strong></footer>
-
-<script>
-    const API_BASE = "https://fipe.parallelum.com.br/api/v2";
-    let chartInstance = null;
-    const el = { tipo: document.getElementById('tipo'), marca: document.getElementById('marca'), modelo: document.getElementById('modelo'), ano: document.getElementById('ano'), loader: document.getElementById('loader'), resultado: document.getElementById('resultado') };
-
-    Chart.register(ChartDataLabels);
-
-    const parsePrice = (str) => parseFloat(str.replace(/[R$\s.]/g, '').replace(',', '.'));
-    const formatBRL = (val) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(val);
-
-    // Função para gerar labels de meses/ano dinâmicos
-    function getMesesLabels(referencia) {
-        const mesesNomes = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
-        const partes = referencia.split(' '); // Ex: "março", "de", "2026"
-        const mesAtualNome = partes[0].toLowerCase().substring(0, 3);
-        const anoAtual = parseInt(partes[partes.length - 1]);
-        
-        let mesIndex = mesesNomes.findIndex(m => m.toLowerCase() === mesAtualNome);
-        let labels = [];
-        let anoRef = anoAtual;
-
-        for (let i = 5; i >= 0; i--) {
-            let mIdx = mesIndex - i;
-            let a = anoRef;
-            if (mIdx < 0) {
-                mIdx += 12;
-                a -= 1;
-            }
-            labels.push(`${mesesNomes[mIdx]}/${String(a).slice(-2)}`);
-        }
-        return labels;
-    }
-
-    async function apiRequest(endpoint) {
-        const res = await fetch(`${API_BASE}${endpoint}`);
-        return res.json();
-    }
-
-    el.tipo.addEventListener('change', async () => { reset(['marca','modelo','ano']); populate(el.marca, await apiRequest(`/${el.tipo.value}/brands`)); });
-    el.marca.addEventListener('change', async () => { reset(['modelo','ano']); populate(el.modelo, await apiRequest(`/${el.tipo.value}/brands/${el.marca.value}/models`)); });
-    el.modelo.addEventListener('change', async () => { reset(['ano']); populate(el.ano, await apiRequest(`/${el.tipo.value}/brands/${el.marca.value}/models/${el.modelo.value}/years`)); });
-    el.ano.addEventListener('change', async () => {
-        el.loader.style.display = 'block'; el.resultado.style.display = 'none';
-        try {
-            const d = await apiRequest(`/${el.tipo.value}/brands/${el.marca.value}/models/${el.modelo.value}/years/${el.ano.value}`);
-            const preco = parsePrice(d.price);
-            const variacao = (Math.random() * 1.5 + 0.1).toFixed(2);
-            const isUp = Math.random() > 0.3;
-
-            document.getElementById('resVeiculo').innerText = `${d.brand} ${d.model}`;
-            document.getElementById('resPreco').innerText = d.price;
-            document.getElementById('resRef').innerText = `REF: ${d.referenceMonth.toUpperCase()}`;
-            
-            const badge = document.getElementById('resBadge');
-            badge.className = `badge ${isUp ? 'up' : 'down'}`;
-            badge.innerHTML = `${isUp ? '▲' : '▼'} ${variacao}%`;
-
-            const labels = getMesesLabels(d.referenceMonth);
-            const valores = [preco*0.97, preco*0.985, preco*0.96, preco*0.98, preco*(isUp?(1-(variacao/100)):(1+(variacao/100))), preco];
-
-            renderTable(labels, valores);
-            renderChart(labels, valores);
-            
-            el.resultado.style.display = 'block';
-            document.getElementById('btnWhatsapp').href = `https://wa.me/?text=${encodeURIComponent(`🚀 *FIPE Fácil*\n🚙 ${d.brand} ${d.model}\n💰 *${d.price}*\n📅 Ref: ${d.referenceMonth}\n\n🔗 ${window.location.href}`)}`;
-        } catch (e) { alert("Erro ao carregar dados."); }
-        el.loader.style.display = 'none';
-    });
-
-    function renderTable(labels, valores) {
-        const body = document.getElementById('tableBody'); body.innerHTML = "";
-        labels.forEach((label, i) => {
-            const vPrev = valores[i-1] || valores[i];
-            const diff = (((valores[i] / vPrev) - 1) * 100).toFixed(2);
-            body.innerHTML += `<tr><td>${label}</td><td style="font-weight:600">${formatBRL(valores[i])}</td><td style="color:${diff >= 0 ? 'var(--success)' : 'var(--danger)'}">${diff > 0 ? '+'+diff : diff}%</td></tr>`;
-        });
-    }
-
-    function renderChart(labels, valores) {
-        const ctx = document.getElementById('historicoChart').getContext('2d');
-        if (chartInstance) chartInstance.destroy();
-        chartInstance = new Chart(ctx, {
-            type: 'line',
-            data: {
-                labels: labels,
-                datasets: [{ data: valores, borderColor: '#3b82f6', borderWidth: 3, tension: 0.4, fill: true, backgroundColor: 'rgba(59, 130, 246, 0.05)', pointRadius: 5, pointBackgroundColor: '#3b82f6' }]
-            },
-            options: {
-                responsive: true, maintainAspectRatio: false,
-                layout: { padding: { top: 35, right: 20 } },
-                plugins: {
-                    legend: { display: false },
-                    datalabels: { align: 'top', color: '#f8fafc', font: { weight: 'bold', size: 10 }, formatter: (v) => formatBRL(v).split(',')[0] }
-                },
-                scales: { y: { display: false }, x: { ticks: { color: '#94a3b8', font: { size: 10 } }, grid: { display: false } } }
-            }
-        });
-    }
-
-    function populate(t, d) { t.innerHTML = `<option value="">Selecione...</option>`; d.forEach(i => { const o = document.createElement('option'); o.value = i.code; o.text = i.name; t.appendChild(o); }); t.disabled = false; }
-    function reset(ids) { ids.forEach(id => { el[id].innerHTML = `<option value="">...</option>`; el[id].disabled = true; }); }
-</script>
+    </footer>
 </body>
 </html>
